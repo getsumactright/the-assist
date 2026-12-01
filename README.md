@@ -12,7 +12,14 @@ Hosted on GitHub Pages from `main` (repo root). Preview URL: https://getsumactri
    - Set the DNS records GitHub lists for an apex domain at his registrar.
    - Replace `https://getsumactright.github.io/the-assist/` with `https://themarcuservin.com/` in `index.html` (canonical, Open Graph, JSON-LD), `privacy.html`, `robots.txt` and `sitemap.xml`.
    - In `404.html`, change `/the-assist/` to `/`.
-3. **Have Marcus review the wording.** The hero line, "Find your play", the lookbook captions and the privacy policy were written for this site. Everything else comes from his current site.
+3. **Have Marcus review the wording.** These were written for this site, not taken from his current one:
+   - the hero promise ("Discover the MVP you've always been") and the plain line under it ("Personal styling for professional men.");
+   - "Find your play" and the lookbook captions;
+   - the three "what happens next" steps beside the form, and the "Send to Marcus" button;
+   - the short descriptions in the form's "Interested in" list, and "Add-ons to any play" on the And 1's panel;
+   - the form's error messages and the privacy policy.
+
+   Everything else comes from his current site. The footer quote is from his About page.
 
 ## Assets
 

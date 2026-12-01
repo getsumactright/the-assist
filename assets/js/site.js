@@ -47,17 +47,27 @@
     const key = form.elements.namedItem('access_key').value;
     const connected = key && !key.startsWith('YOUR_');
     const fallback = 'You can also reach Marcus on <a href="https://www.instagram.com/themarcuservin" rel="noopener" target="_blank">Instagram</a> or <a href="https://www.linkedin.com/in/marcuservin/" rel="noopener" target="_blank">LinkedIn</a>.';
-    const show = (state, html) => { out.dataset.state = state; out.innerHTML = html; };
-    form.addEventListener('input', (e) => { if (e.target.checkValidity()) e.target.removeAttribute('aria-invalid'); });
+    const show = (state, html, kind = '') => { out.dataset.state = state; out.dataset.kind = kind; out.innerHTML = html; };
+    // Each required field carries its own message, shown in words right under it and linked for screen readers
+    const errMsg = (el) => (el.validity.valueMissing ? el.dataset.err : el.dataset.errFormat || el.dataset.err);
+    const setErr = (el, msg) => {
+      const p = document.getElementById(el.id + '-err');
+      if (msg) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', p.id); p.textContent = msg; p.hidden = false; }
+      else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); p.textContent = ''; p.hidden = true; }
+    };
+    form.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.hasAttribute('aria-invalid')) setErr(el, el.checkValidity() ? null : errMsg(el));
+      if (out.dataset.kind === 'invalid' && !form.querySelector('[aria-invalid]')) show('', '');
+    });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const invalid = [...form.elements].filter((el) => el.willValidate && !el.checkValidity());
-      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      const fields = [...form.querySelectorAll('[data-err]')];
+      const invalid = fields.filter((el) => !el.checkValidity());
+      fields.forEach((el) => setErr(el, invalid.includes(el) ? errMsg(el) : null));
       if (invalid.length) {
-        invalid.forEach((el) => el.setAttribute('aria-invalid', 'true'));
         invalid[0].focus();
-        const email = form.elements.namedItem('email');
-        show('error', invalid.includes(email) && email.value ? 'That email address doesn\u2019t look right. Please check it and try again.' : 'Please add your first name, last name and email so Marcus can reply.');
+        show('error', invalid.length === 1 ? 'One field needs a fix before this can go to Marcus.' : `${invalid.length} fields need a fix before this can go to Marcus.`, 'invalid');
         return;
       }
       if (!connected) { show('error', 'The booking form isn\u2019t connected yet, so nothing was sent. ' + fallback); return; }
@@ -83,9 +93,15 @@
 
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
+  // Pixel widths of the 800px-long-edge copies, so swapped photos keep a phone-sized source
+  const small = { 'cream-bw': 800, 'yellow-wall': 576, 'sky-wall': 600, 'black-suit': 800, 'sage': 569, 'blue-check': 800, 'times-square': 600, 'city': 600 };
+  const srcsetFor = (src, w) => {
+    const name = src.match(/img\/([a-z-]+)-1600\.webp$/)?.[1];
+    return name && small[name] ? `${src.replace('-1600.', '-800.')} ${small[name]}w, ${src} ${w}w` : '';
+  };
   const swapImg = (img, src, w, h, alt, pos) => {
     if (img.getAttribute('src') === src) return;
-    const go = () => { img.src = src; img.width = w; img.height = h; img.alt = alt; img.style.objectPosition = pos || ''; img.classList.remove('swap'); };
+    const go = () => { img.srcset = srcsetFor(src, w); img.src = src; img.width = w; img.height = h; img.alt = alt; img.style.objectPosition = pos || ''; img.classList.remove('swap'); };
     if (reduced) return go();
     img.classList.add('swap'); setTimeout(go, 380);
   };
@@ -115,12 +131,25 @@
     document.querySelectorAll('.tone').forEach((el) => io.observe(el));
   }
 
+  // The badge spins only while the hero is in view
+  const hero = document.querySelector('.hero');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => hero.classList.toggle('is-away', !e.isIntersecting)).observe(hero);
+  }
+
   // Plays: one panel open at a time
   const panels = [...document.querySelectorAll('[data-panels] .panel')];
   const openPanel = (p) => panels.forEach((x) => { const on = x === p; x.classList.toggle('is-open', on); x.querySelector('.panel-tab').setAttribute('aria-expanded', String(on)); });
   panels.forEach((p) => {
     p.querySelector('.panel-tab').addEventListener('click', () => openPanel(p));
-    if (matchMedia('(hover:hover)').matches) p.addEventListener('mouseenter', () => openPanel(p));
+    // Keyboard: tabbing into a closed panel's link opens that panel, so focus never lands on something hidden
+    p.addEventListener('focusin', (e) => { if (!e.target.classList.contains('panel-tab')) openPanel(p); });
+    // Mouse: open only once the pointer settles, so crossing a panel on the way to a button doesn't switch the content
+    if (matchMedia('(hover:hover)').matches) {
+      let t;
+      p.addEventListener('mouseenter', () => { clearTimeout(t); t = setTimeout(() => openPanel(p), 160); });
+      p.addEventListener('mouseleave', () => clearTimeout(t));
+    }
   });
 
   // Lookbook: the strip brings a look forward
