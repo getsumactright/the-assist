@@ -236,7 +236,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .book__disc{position:absolute;left:50%;bottom:4%;height:78%;width:auto;max-width:92%;aspect-ratio:1;border-radius:50%;background:var(--orange);transform:translateX(-50%)}
 .book__marcus img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 24px 32px rgba(0,0,0,.45))}
 .book__marcus::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(rgba(22,21,15,0),var(--night))}
-form.form{display:grid;grid-template-columns:1fr 1fr;gap:56px 32px}
+/* minmax(0,1fr): a long option in the select must never widen the column past the screen */
+form.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px 32px}
 .field{display:flex;flex-direction:column;gap:4px}
 .field--full{grid-column:1/-1}
 .field label{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
@@ -246,7 +247,7 @@ form.form{display:grid;grid-template-columns:1fr 1fr;gap:56px 32px}
 .field [aria-invalid="true"]{border-color:var(--error);box-shadow:0 1px 0 var(--error)}
 .field__err{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--error-text)}
 .form__foot{grid-column:1/-1;margin-top:-24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.field select{font:400 19px/1.4 var(--sans);color:var(--bone);background:transparent;border:0;border-bottom:1px solid var(--line-field);border-radius:0;padding:4px 32px 8px 0;min-height:40px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23a69f8c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;background-size:18px;cursor:pointer}
+.field select{width:100%;min-width:0;text-overflow:ellipsis;font:400 19px/1.4 var(--sans);color:var(--bone);background:transparent;border:0;border-bottom:1px solid var(--line-field);border-radius:0;padding:4px 32px 8px 0;min-height:40px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23a69f8c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;background-size:18px;cursor:pointer}
 .field select:focus{outline:none;border-color:var(--orange)}
 .field select option{background:var(--umber);color:var(--bone)}
 .field .opt{text-transform:none;letter-spacing:0;font-weight:400;color:var(--taupe)}
@@ -340,7 +341,7 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   .meet__role{order:2;min-height:11em;padding-top:20px}
   .meet__copy > .pill{order:3}
   .ones li{grid-template-columns:1fr;gap:12px}
-  form.form{grid-template-columns:1fr}
+  form.form{grid-template-columns:minmax(0,1fr)}
   .foot{grid-template-columns:1fr 1fr}
   .foot > div:first-child{grid-column:1/-1}
   .lb__strip{gap:8px}
