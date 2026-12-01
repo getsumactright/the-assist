@@ -88,7 +88,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .hero__social a:hover,.soc a:hover{color:var(--night);background:var(--orange)}
 .hero__social svg,.soc svg{width:18px;height:18px}
 .badge{position:absolute;right:var(--pad);bottom:clamp(32px,5svh,56px);z-index:5;display:flex;flex-direction:column;align-items:center;gap:16px;text-decoration:none}
-.badge__ring{position:relative;width:clamp(112px,9vw,150px);aspect-ratio:1}
+.badge__ring{position:relative;width:clamp(96px,7.5vw,124px);aspect-ratio:1}
 .badge__ring svg.ring{width:100%;height:100%;animation:spin 22s linear infinite}
 .badge__ring svg.ring text{font:500 9px var(--mono);letter-spacing:.08em;fill:var(--bone);text-transform:uppercase}
 .badge__core{position:absolute;inset:26%;border-radius:50%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .6s var(--ease)}
@@ -99,9 +99,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .badge:hover .ball-seams{animation-duration:2.4s}
 .badge span.label{color:var(--bone-dim)}
 /* what The Assist is, in plain words: bottom-left on desktop, kept clear of the disc */
-.hero__what{position:absolute;left:var(--pad);bottom:clamp(32px,5svh,56px);z-index:5;margin:0;width:min(30ch,calc(50vw - min(27vw,37svh) - var(--pad) - 24px));font-size:15px;line-height:1.5;color:var(--bone-dim);text-wrap:pretty}
-.hero__what strong{display:block;font-weight:500;color:var(--bone)}
-.hero__book{display:none}
+/* bottom-left of the hero: what this is, then the one action, kept clear of the disc */
+.hero__cta{position:absolute;left:var(--pad);bottom:clamp(32px,5svh,56px);z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:20px;width:min(32ch,calc(50vw - min(27vw,37svh) - var(--pad) - 24px))}
+.hero__what{margin:0;font-size:17px;line-height:1.5;color:var(--bone);text-wrap:pretty}
+.hero__what strong{display:block;font-weight:500;font-size:clamp(18px,1.4vw,21px);line-height:1.3;margin-bottom:4px}
+.hero__book{white-space:nowrap}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.badge__ring svg.ring,.ball-seams{animation:none}}
 /* the ball only spins while the hero is on screen */
@@ -123,7 +125,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 /* section rhythm: full space between sections on the same ground, less where the ground changes colour (the edge already separates them) */
 .sec{--sec-y:clamp(80px,11vw,168px);--sec-edge:clamp(64px,7.5vw,112px);padding:var(--sec-y) 0}
 #meet,#plays,#consultation{padding-bottom:var(--sec-edge)}
-#plays{padding-top:var(--sec-edge)}
+/* the plays open on the coloured band, which brings its own fade in from night */
+#plays{padding-top:0}
 #and-ones{padding-bottom:clamp(40px,3.5vw,48px)}
 .h2{font:400 clamp(48px,6vw,96px)/.92 var(--sans);letter-spacing:-.04em;text-transform:uppercase;margin:0}
 .lead{font-size:clamp(17px,1.3vw,20px);color:var(--bone-dim);max-width:46ch;margin:0}
@@ -162,34 +165,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .band__img--l{left:0;-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent);mask-image:linear-gradient(90deg,#000 30%,transparent)}
 .band__img--r{right:0;-webkit-mask-image:linear-gradient(270deg,#000 30%,transparent);mask-image:linear-gradient(270deg,#000 30%,transparent)}
 .band h2{font:400 clamp(52px,7vw,104px)/.9 var(--sans);letter-spacing:-.045em;text-transform:uppercase;margin:0 0 24px}
-.band p{margin:0 auto 32px;max-width:44ch;color:var(--bone)}
+.band p{margin:0 auto;max-width:46ch;color:var(--bone)}
 
-/* plays: expanding panels */
-.plays__head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:clamp(40px,5vw,64px)}
-.panels{display:flex;height:clamp(480px,48vw,680px);gap:2px}
-.panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--umber);transition:flex-grow .8s var(--ease);outline-offset:-2px;cursor:default}
+/* plays: three cards side by side, every detail visible, so the plays can be compared at a glance */
+/* each card is a subgrid, so title, tier, quote, list and button line up across the three like a comparison */
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(clamp(180px,16vw,280px),1fr) repeat(5,auto);column-gap:2px}
+.panel{position:relative;grid-row:1/-1;display:grid;grid-template-rows:subgrid;overflow:hidden;background:var(--umber)}
 .panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.panel::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(22,21,15,0) 35%,rgba(22,21,15,.92) 88%);transition:opacity .6s}
-.panel__body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(16px,2vw,32px);display:flex;flex-direction:column;gap:12px}
+.panel::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(22,21,15,0) 18%,rgba(22,21,15,.74) 46%,rgba(22,21,15,.96) 66%)}
+.panel:hover img{transform:scale(1.03)}
+.panel__body{position:relative;z-index:2;grid-row:2/-1;display:grid;grid-template-rows:subgrid;row-gap:12px;padding:0 clamp(20px,2.2vw,36px) clamp(20px,2.2vw,36px);align-items:start}
 .panel h3{margin:0;font:500 clamp(22px,2vw,32px)/1 var(--sans);letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
-.panel .tier{text-wrap:balance}
-/* the open panel's photo is the featured one, so it shows in full colour */
-.panel.tone.is-open::before{opacity:0}
-.panel.tone.is-open img{filter:none}
 .panel .tier{color:var(--bone-dim);margin-top:-4px}
-.panel__more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
-.panel__more > div{overflow:hidden;display:flex;flex-direction:column;gap:12px}
-.panel__more p{margin:0;font-size:16px;color:var(--bone)}
-.panel__more ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:var(--bone-dim)}
-.panel__more li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:8px;transform:translateY(-2px)}
-.panel__more .pill{align-self:flex-start;margin-top:8px}
-.panel.is-open{flex-grow:2.6}
-.panel.is-open::after{background:linear-gradient(180deg,rgba(22,21,15,.08) 12%,rgba(22,21,15,.72) 40%,rgba(22,21,15,.96) 62%)}
-.panel.is-open img{transform:scale(1.03)}
-.panel.is-open .panel__more{grid-template-rows:1fr}
-.panel-tab{all:unset;position:absolute;inset:0;z-index:3;cursor:pointer}
-.panel.is-open .panel-tab{pointer-events:none}
-.panel-tab:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
+.panel p{margin:0;font-size:16px;color:var(--bone);max-width:44ch}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:var(--bone-dim)}
+.panel li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:8px;transform:translateY(-2px)}
+.panel .pill{justify-self:start;align-self:end;margin-top:8px}
+.plays__more{margin:clamp(32px,4vw,48px) 0 0;text-align:center}
 
 /* lookbook */
 .lookbook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(640px,62vw,900px)}
@@ -294,12 +286,16 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   .menu{grid-template-columns:1fr}
   .menu aside{display:none}
   .book__marcus{display:none}
+  .panels{grid-template-rows:auto repeat(5,auto)}
+  .panel__body{padding-top:20px}
+  .panel img{position:relative;inset:auto;grid-row:1;height:clamp(220px,30vw,300px)}
+  .panel::after{inset:0 0 auto;height:clamp(220px,30vw,300px);background:linear-gradient(180deg,rgba(22,21,15,0) 55%,var(--umber))}
 }
 /* tablet: Marcus fills the width, so the intro and badge move out from over his suit to a row below him */
 @media (min-width:761px) and (max-width:1024px){
   .hero{height:auto;min-height:0;max-height:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:32px;padding-bottom:40px}
   .hero__stage{position:relative;flex:0 0 100%;height:clamp(600px,calc(100svh - 220px),940px)}
-  .hero__what{position:static;flex:1 1 0;width:auto;max-width:36ch;padding-left:var(--pad);font-size:17px}
+  .hero__cta{position:static;flex:1 1 0;width:auto;max-width:44ch;padding-left:var(--pad)}
   .badge{position:static;margin-left:auto;padding:0 var(--pad) 0 0}
 }
 @media (max-width:760px){
@@ -308,9 +304,11 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   .menu nav a{font-size:min(40px,10.5vw);width:auto}
   .hero{height:auto;min-height:0;max-height:none;padding-top:84px;display:flex;flex-wrap:wrap;align-items:center}
   .hero__stage{flex:0 0 100%}
-  .hero__what{position:static;flex:0 0 100%;width:auto;padding:16px var(--pad) 0;font-size:16px}
+  .hero__cta{display:contents}
+  .hero__what{order:1;flex:0 0 100%;padding:16px var(--pad) 0;font-size:16px}
+  .badge{order:2}
   .badge span.label{display:none}
-  .hero__book{display:inline-flex;margin:16px var(--pad) 32px auto}
+  .hero__book{order:3;margin:16px var(--pad) 32px auto}
   .hero__stage{position:relative;height:min(118vw,620px)}
   .hero__disc{width:86vw;bottom:4%}
   .t-a{font-size:.4em}
@@ -321,13 +319,11 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   .hero__social{display:none}
   .badge{position:static;flex-direction:row;padding:16px var(--pad) 32px;justify-content:flex-start}
   .badge__ring{width:88px}
-  .panels{height:auto;flex-direction:column;gap:2px}
-  .panel{flex:none;height:auto;min-height:0}
-  .panel img{position:relative;height:300px}
-  .panel::after{top:auto;height:300px}
-  .panel__body{position:relative;background:var(--umber)}
-  .panel__more{grid-template-rows:1fr}
-  .panel-tab{display:none}
+  .panels{display:flex;flex-direction:column;gap:2px}
+  .panel,.panel__body{display:flex;flex-direction:column}
+  .panel__body{gap:12px}
+  .panel .pill{align-self:flex-start}
+  .panel img,.panel::after{height:300px}
   /* phones: no large preview; four bigger thumbnails with the role text right under them, so a tap and its description share one screen */
   .meet{display:flex;flex-direction:column;gap:24px}
   .meet__copy{display:contents}

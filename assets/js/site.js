@@ -49,6 +49,7 @@
     const fallback = 'You can also reach Marcus on <a href="https://www.instagram.com/themarcuservin" rel="noopener" target="_blank">Instagram</a> or <a href="https://www.linkedin.com/in/marcuservin/" rel="noopener" target="_blank">LinkedIn</a>.';
     const show = (state, html, kind = '') => { out.dataset.state = state; out.dataset.kind = kind; out.innerHTML = html; };
     // Each required field carries its own message, shown in words right under it and linked for screen readers
+    const fixMsg = (n) => (n === 1 ? 'One field needs a fix before this can go to Marcus.' : `${n} fields need a fix before this can go to Marcus.`);
     const errMsg = (el) => (el.validity.valueMissing ? el.dataset.err : el.dataset.errFormat || el.dataset.err);
     const setErr = (el, msg) => {
       const p = document.getElementById(el.id + '-err');
@@ -58,7 +59,11 @@
     form.addEventListener('input', (e) => {
       const el = e.target;
       if (el.hasAttribute('aria-invalid')) setErr(el, el.checkValidity() ? null : errMsg(el));
-      if (out.dataset.kind === 'invalid' && !form.querySelector('[aria-invalid]')) show('', '');
+      // the summary counts what is still wrong, and goes once nothing is
+      if (out.dataset.kind === 'invalid') {
+        const left = form.querySelectorAll('[aria-invalid]').length;
+        if (!left) show('', ''); else show('error', fixMsg(left), 'invalid');
+      }
     });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -67,7 +72,7 @@
       fields.forEach((el) => setErr(el, invalid.includes(el) ? errMsg(el) : null));
       if (invalid.length) {
         invalid[0].focus();
-        show('error', invalid.length === 1 ? 'One field needs a fix before this can go to Marcus.' : `${invalid.length} fields need a fix before this can go to Marcus.`, 'invalid');
+        show('error', fixMsg(invalid.length), 'invalid');
         return;
       }
       if (!connected) { show('error', 'The booking form isn\u2019t connected yet, so nothing was sent. ' + fallback); return; }
@@ -88,7 +93,10 @@
   // "Book this play" picks the package in the form
   document.querySelectorAll('[data-play]').forEach((a) => a.addEventListener('click', () => {
     const sel = document.getElementById('f-play');
-    if (sel) sel.value = a.dataset.play;
+    if (!sel) return;
+    sel.value = a.dataset.play;
+    // once the page has scrolled to the form, focus the choice so it is seen (and announced) as picked
+    setTimeout(() => sel.focus({ preventScroll: true }), reduced ? 0 : 650);
   }));
 
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
@@ -136,21 +144,6 @@
   if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => hero.classList.toggle('is-away', !e.isIntersecting)).observe(hero);
   }
-
-  // Plays: one panel open at a time
-  const panels = [...document.querySelectorAll('[data-panels] .panel')];
-  const openPanel = (p) => panels.forEach((x) => { const on = x === p; x.classList.toggle('is-open', on); x.querySelector('.panel-tab').setAttribute('aria-expanded', String(on)); });
-  panels.forEach((p) => {
-    p.querySelector('.panel-tab').addEventListener('click', () => openPanel(p));
-    // Keyboard: tabbing into a closed panel's link opens that panel, so focus never lands on something hidden
-    p.addEventListener('focusin', (e) => { if (!e.target.classList.contains('panel-tab')) openPanel(p); });
-    // Mouse: open only once the pointer settles, so crossing a panel on the way to a button doesn't switch the content
-    if (matchMedia('(hover:hover)').matches) {
-      let t;
-      p.addEventListener('mouseenter', () => { clearTimeout(t); t = setTimeout(() => openPanel(p), 160); });
-      p.addEventListener('mouseleave', () => clearTimeout(t));
-    }
-  });
 
   // Lookbook: the strip brings a look forward
   const looks = [
