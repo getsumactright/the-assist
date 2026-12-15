@@ -4,6 +4,8 @@ The live site for The Assist, Marcus Ervin's personal styling service, built fro
 
 Hosted on GitHub Pages from `main` (repo root). Preview URL: https://getsumactright.github.io/the-assist/
 
+GitHub Pages lets browsers keep `site.css` and `site.js` for 10 minutes, so a new page can arrive with an old stylesheet. Whenever you change either file, bump the `?v=` date on its link in `index.html`, `privacy.html` and `404.html`.
+
 ## Before launch
 
 1. **Connect the form.** Submissions go to Marcus's inbox through [Web3Forms](https://web3forms.com). Marcus (or whoever owns the inbox) enters his email address there and receives an access key. In `index.html`, replace `YOUR_WEB3FORMS_ACCESS_KEY` with that key. Until then, the form validates normally but tells the visitor it isn't connected yet and points them to Instagram and LinkedIn.
