@@ -22,7 +22,7 @@
 <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-italic-light-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/marcus-sage-cutout.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261215c">
+<link rel="stylesheet" href="assets/css/site.css?v=20261215d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,6 +55,7 @@
   <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3.5v10.8a3.7 3.7 0 1 1-3.7-3.7M14 3.5c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.8" y="5.6" width="18.4" height="12.8" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 9.4v5.2l4.6-2.6z" fill="currentColor"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -153,7 +154,8 @@
           <h3>The Outlet Pass</h3>
           <span class="label tier">The Rookie Deal</span>
           <p>“I make the pass. You take it from there.”</p>
-          <ul>
+          <div class="panel__included">
+          <ul id="play-1-list" data-more-list>
             <li><strong>One-on-one style consultation</strong> An in-person session to identify your lifestyle, style goals and wardrobe needs.</li>
             <li><strong>Personalized style profile</strong> A customized guide outlining what to add to your wardrobe.</li>
             <li><strong>Curated shopping list</strong> Handpicked clothing recommendations with direct shopping links and store locations.</li>
@@ -161,6 +163,8 @@
             <li><strong>Personalized measurement profile</strong> Your essential measurements to help you shop for a better fit.</li>
             <li><strong>Shop at your own pace</strong> Enjoy the freedom to purchase what you love, on your own schedule and within your budget.</li>
           </ul>
+          <button class="panel__more" type="button" aria-expanded="false" aria-controls="play-1-list" data-more hidden><span data-more-label>See more</span><span class="visually-hidden"> of what is included</span><svg aria-hidden="true" width="16" height="16"><use href="#i-down"/></svg></button>
+          </div>
           <p class="panel__price">Starting at <strong>$1,299</strong></p>
           <a class="pill" href="#consultation" data-play="The Outlet Pass">Book this play<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -171,7 +175,8 @@
           <h3>The Pick &amp; Roll</h3>
           <span class="label tier">For the Seasoned Veteran</span>
           <p>“We run the play together, step-by-step styling guidance and skills that last a lifetime.”</p>
-          <ul>
+          <div class="panel__included">
+          <ul id="play-2-list" data-more-list>
             <li><strong>One-on-one style consultations</strong> In-person sessions to understand your lifestyle, personal style and wardrobe goals.</li>
             <li><strong>Personalized measurement profile</strong> Your essential measurements to achieve a more flattering fit.</li>
             <li><strong>Personal seasonal color analysis</strong> Discover your most complementary colors and how to incorporate them into your wardrobe.</li>
@@ -179,6 +184,8 @@
             <li><strong>Guided personal shopping</strong> Shop alongside me as we handpick pieces that align with your style, goals and budget.</li>
             <li><strong>Personalized wardrobe curation &amp; lookbook</strong> Build versatile, intentional looks that reflect who you are and where you’re headed.</li>
           </ul>
+          <button class="panel__more" type="button" aria-expanded="false" aria-controls="play-2-list" data-more hidden><span data-more-label>See more</span><span class="visually-hidden"> of what is included</span><svg aria-hidden="true" width="16" height="16"><use href="#i-down"/></svg></button>
+          </div>
           <p class="panel__price">Starting at <strong>$2,499</strong></p>
           <a class="pill" href="#consultation" data-play="The Pick & Roll">Book this play<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -189,7 +196,8 @@
           <h3>The Give &amp; Go</h3>
           <span class="label tier">For the Hall of Famer</span>
           <p>“Give me the ball. I’ll handle the rest.”</p>
-          <ul>
+          <div class="panel__included">
+          <ul id="play-3-list" data-more-list>
             <li><strong>One-on-one style consultations</strong> In-person sessions to understand your lifestyle, personal style and wardrobe goals.</li>
             <li><strong>Personalized measurement profile</strong> Your essential measurements to achieve a more flattering fit.</li>
             <li><strong>Personal seasonal color analysis</strong> Discover your most complementary colors and how to incorporate them into your wardrobe.</li>
@@ -199,6 +207,8 @@
             <li><strong>Wardrobe concierge services</strong> From dry cleaning pickup and delivery to shoe cleaning and shining, I’ll handle the details.</li>
             <li><strong>Dedicated personal styling</strong> Ongoing, hands-on support throughout your contract for a seamless, effortless styling experience.</li>
           </ul>
+          <button class="panel__more" type="button" aria-expanded="false" aria-controls="play-3-list" data-more hidden><span data-more-label>See more</span><span class="visually-hidden"> of what is included</span><svg aria-hidden="true" width="16" height="16"><use href="#i-down"/></svg></button>
+          </div>
           <p class="panel__price">Starting at <strong>$3,999</strong></p>
           <a class="pill" href="#consultation" data-play="The Give & Go">Book this play<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -307,6 +317,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261215" defer></script>
+<script src="assets/js/site.js?v=20261215e" defer></script>
 </body>
 </html>

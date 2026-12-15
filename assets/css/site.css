@@ -197,6 +197,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .panel li{position:relative;padding-left:18px}
 .panel li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
 .panel li strong{display:block;font-weight:500;color:var(--bone)}
+/* "See more": the first three items show; the button drops down the rest */
+.panel__included{display:grid;gap:12px;align-content:start}
+.js .panel__included.is-collapsed li:nth-child(n+4){display:none}
+.panel__included:not(.is-collapsed) li:nth-child(n+4){animation:more-in .35s var(--ease) both}
+@keyframes more-in{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.panel__included li{animation:none!important}.panel__more svg{transition:none}}
+.panel__more{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:18px;padding:0;border:0;background:none;cursor:pointer;color:var(--bone);font:500 15px/1.2 var(--sans);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:6px;transition:color .25s var(--ease)}
+.panel__more svg{flex:none;color:var(--orange);transition:transform .3s var(--ease)}
+.panel__more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.panel__more:hover,.panel__more:focus-visible{color:var(--orange-hi)}
 .panel .panel__price{margin-top:8px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--bone-dim)}
 .panel__price strong{font:500 clamp(24px,2vw,30px)/1 var(--sans);letter-spacing:-.02em;color:var(--bone)}
 .panel .pill{justify-self:start;align-self:end;margin-top:8px}

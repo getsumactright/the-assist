@@ -115,6 +115,29 @@
   };
 
 
+  // Plays: each list shows three items, and "See more" drops down the rest.
+  // One play open at a time: opening one closes any other.
+  const moreBtns = [...document.querySelectorAll('[data-more]')];
+  const setMore = (btn, open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('[data-more-label]').textContent = open ? 'See less' : 'See more';
+    btn.closest('.panel__included').classList.toggle('is-collapsed', !open);
+  };
+  moreBtns.forEach((btn) => {
+    if (btn.closest('.panel__included').querySelectorAll('li').length <= 3) return;
+    btn.hidden = false;
+    setMore(btn, false);
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      // Closing a play above this one would pull the page up; keep the clicked button where it was
+      const before = btn.getBoundingClientRect().top;
+      moreBtns.forEach((b) => { if (!b.hidden && b !== btn) setMore(b, false); });
+      setMore(btn, open);
+      const shift = btn.getBoundingClientRect().top - before;
+      if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
+    });
+  });
+
   // Touch screens have no hover: bloom duotone photos while they sit mid-screen
   if (!matchMedia('(hover:hover)').matches && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
