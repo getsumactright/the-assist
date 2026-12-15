@@ -1,4 +1,5 @@
 Copyright 2023 The Host Grotesk Project Authors (https://github.com/Element-Type/HostGrotesk)
+Copyright 2014-2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. (Source Serif 4, used for the hero promise)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

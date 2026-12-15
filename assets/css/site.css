@@ -1,5 +1,7 @@
 /* The Assist — site styles. Palette and type follow demo 10 (The Upgrade). */
 @font-face{font-family:'Host Grotesk';font-style:normal;font-weight:300 800;font-display:swap;src:url(../fonts/host-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Source Serif 4, light italic, display optical size: only the line under the hero promise uses it */
+@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:300;font-display:swap;src:url(../fonts/source-serif-4-italic-light-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --night:#16150f; --umber:#1f1d16; --umber-2:#2a271d; --band:#3a3322; --band-2:#4a412c;
   --bone:#e9e3d3; --bone-dim:rgba(233,227,211,.74); --taupe:#a69f8c; --rule:rgba(166,159,140,.28);
@@ -7,6 +9,7 @@
   --line-field:rgba(166,159,140,.6); --error:#ff8f6b; --error-text:#ffb39a;
   --orange:#d9622b; --orange-hi:#ec7a43;
   --sans:'Host Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:var(--sans);
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
   --pad:clamp(16px,3.4vw,48px); --max:1440px;
   /* sections never switch colour on a hard line: each coloured ground eases in from night and back out over --fade */
   --fade:clamp(96px,12vw,200px);
@@ -83,6 +86,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .t-c{--scrim:.58;left:.02em;top:102%;font-size:.17em;font-weight:400;letter-spacing:-.03em}
 /* the promise crosses the suit and the orange disc, so a night scrim, feathered on every edge, holds it above 3:1 here and 4.5:1 on phones (WCAG 1.4.3) */
 .t-c::before{content:"";position:absolute;z-index:-1;inset:-.45em -1em;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(22,21,15,var(--scrim)) 4%,rgba(22,21,15,var(--scrim)) 96%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent)}
+/* the second line of the promise: a light serif italic, centred under the line above. A soft night glow hugs the letters,
+   so the band behind them can stay light: 35% holds 3:1 at desktop size, 65% holds 4.5:1 once the line is under 24px (WCAG 1.4.3) */
+.hero__type .t-d{--scrim:.35;left:50%;top:128%;translate:-50% 0;font:italic 300 max(.1em,19px)/1.2 var(--serif);letter-spacing:0;text-transform:none;
+  text-shadow:0 0 1px rgba(22,21,15,.9),0 0 3px rgba(22,21,15,.85),0 0 8px rgba(22,21,15,.7),0 0 18px rgba(22,21,15,.5)}
+@media (max-width:1180px){.hero__type .t-d{--scrim:.65}}
+.t-d::before{content:"";position:absolute;z-index:-1;inset:-.45em -1em;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(22,21,15,var(--scrim)) 4%,rgba(22,21,15,var(--scrim)) 96%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
 .hero__stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--fade);z-index:4;pointer-events:none;background:var(--to-night)}
 .hero__marcus{position:absolute;left:50%;bottom:0;height:min(94%,1000px);width:auto;max-width:none;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
 .hero__social{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:8px;list-style:none;margin:0 0 0 -13px;padding:0}
@@ -117,7 +126,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .js .hero__disc{animation:disc 1.4s var(--ease) both}
 .js .hero__type span{animation:lift 1.1s var(--ease) both}
 .js .hero__type .t-b{animation-name:liftC}
-.js .t-a{animation-delay:.35s!important}.js .t-c{animation-delay:.55s!important}
+.js .t-a{animation-delay:.35s!important}.js .t-c{animation-delay:.55s!important}.js .t-d{animation-delay:.75s!important}
 @keyframes rise{from{transform:translate(-50%,6%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 @keyframes bloom{from{filter:grayscale(1) sepia(.5) brightness(.6) drop-shadow(0 30px 40px rgba(0,0,0,.45))}to{filter:grayscale(0) sepia(0) brightness(1) drop-shadow(0 30px 40px rgba(0,0,0,.45))}}
 @keyframes disc{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
@@ -318,6 +327,7 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   .t-b{top:33%;font-size:19vw}
   /* on phones the promise stays readable, so it runs wider than ASSIST, centred under it */
   .t-c{--scrim:.7;left:50%;translate:-50% 0;font-size:.242em}
+  .hero__type .t-d{top:134%;font-size:.27em;width:14em;white-space:normal;text-align:center;text-wrap:balance}
   .hero__marcus{height:86%}
   .hero__social{display:none}
   .badge{position:static;flex-direction:row;padding:16px var(--pad) 32px;justify-content:flex-start}
