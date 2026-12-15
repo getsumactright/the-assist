@@ -183,17 +183,22 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 
 /* plays: three cards side by side, every detail visible, so the plays can be compared at a glance */
 /* each card is a subgrid, so title, tier, quote, list and button line up across the three like a comparison */
-.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(clamp(180px,16vw,280px),1fr) repeat(5,auto);column-gap:2px}
+/* each play: photo on top, then name, tier, line, what is included, price, button (rows line up across the three) */
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:clamp(240px,22vw,360px) repeat(6,auto);column-gap:2px}
 .panel{position:relative;grid-row:1/-1;display:grid;grid-template-rows:subgrid;overflow:hidden;background:var(--umber)}
-.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.panel::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(22,21,15,0) 18%,rgba(22,21,15,.74) 46%,rgba(22,21,15,.96) 66%)}
+.panel img{position:relative;grid-row:1;width:100%;height:100%;object-fit:cover}
+.panel::after{content:"";position:absolute;inset:0 0 auto;height:clamp(240px,22vw,360px);z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(22,21,15,0) 55%,var(--umber))}
 .panel:hover img{transform:scale(1.03)}
-.panel__body{position:relative;z-index:2;grid-row:2/-1;display:grid;grid-template-rows:subgrid;row-gap:12px;padding:0 clamp(20px,2.2vw,36px) clamp(20px,2.2vw,36px);align-items:start}
+.panel__body{position:relative;z-index:2;grid-row:2/-1;display:grid;grid-template-rows:subgrid;row-gap:12px;padding:20px clamp(20px,2.2vw,36px) clamp(20px,2.2vw,36px);align-items:start}
 .panel h3{margin:0;font:500 clamp(22px,2vw,32px)/1 var(--sans);letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
 .panel .tier{color:var(--bone-dim);margin-top:-4px}
 .panel p{margin:0;font-size:16px;color:var(--bone);max-width:44ch}
-.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:var(--bone-dim)}
-.panel li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:8px;transform:translateY(-2px)}
+.panel ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px;line-height:1.45;color:var(--bone-dim)}
+.panel li{position:relative;padding-left:18px}
+.panel li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.panel li strong{display:block;font-weight:500;color:var(--bone)}
+.panel .panel__price{margin-top:8px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--bone-dim)}
+.panel__price strong{font:500 clamp(24px,2vw,30px)/1 var(--sans);letter-spacing:-.02em;color:var(--bone)}
 .panel .pill{justify-self:start;align-self:end;margin-top:8px}
 .plays__more{margin:clamp(32px,4vw,48px) 0 0;text-align:center}
 
@@ -299,9 +304,8 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   .menu{grid-template-columns:1fr}
   .menu aside{display:none}
   .book__marcus{display:none}
-  .panels{grid-template-rows:auto repeat(5,auto)}
-  .panel__body{padding-top:20px}
-  .panel img{position:relative;inset:auto;grid-row:1;height:clamp(220px,30vw,300px)}
+  .panels{grid-template-rows:auto repeat(6,auto)}
+  .panel img{height:clamp(220px,30vw,300px)}
   .panel::after{inset:0 0 auto;height:clamp(220px,30vw,300px);background:linear-gradient(180deg,rgba(22,21,15,0) 55%,var(--umber))}
 }
 /* tablet: Marcus fills the width, so the intro and badge move out from over his suit to a row below him */
