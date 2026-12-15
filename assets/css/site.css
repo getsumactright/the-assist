@@ -109,11 +109,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 /* the ball spins on its own axis, counter to the ring; light and shadow stay put */
 .ball-seams{transform-box:view-box;transform-origin:50px 50px;animation:spin-back 4s var(--ease) 1.6s 1}
 .badge span.label{color:var(--bone-dim)}
-/* what The Assist is, in plain words: bottom-left on desktop, kept clear of the disc */
-/* bottom-left of the hero: what this is, then the one action, kept clear of the disc */
+/* bottom-left of the hero: the one action, kept clear of the disc */
 .hero__cta{position:absolute;left:var(--pad);bottom:clamp(32px,5svh,56px);z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:20px;width:min(32ch,calc(50vw - min(27vw,37svh) - var(--pad) - 24px))}
-.hero__what{margin:0;font-size:17px;line-height:1.5;color:var(--bone);text-wrap:pretty}
-.hero__what strong{display:block;font-weight:500;font-size:clamp(18px,1.4vw,21px);line-height:1.3;margin-bottom:4px}
 .hero__book{white-space:nowrap}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spin-back{to{transform:rotate(-360deg)}}
@@ -143,23 +140,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .h2{font:400 clamp(48px,6vw,96px)/.92 var(--sans);letter-spacing:-.04em;text-transform:uppercase;margin:0}
 .lead{font-size:clamp(17px,1.3vw,20px);color:var(--bone-dim);max-width:46ch;margin:0}
 
-/* meet marcus: interactive collage */
+/* meet marcus: story, one-line creed, and a still collage of photos */
 .meet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
-.meet__copy{position:sticky;top:48px;display:flex;flex-direction:column;gap:32px}
+/* Marcus's story runs longer than the photos, so the photos stay in view beside it while it scrolls */
+.meet__copy{display:flex;flex-direction:column;gap:32px}
 .meet__copy .lead{margin-top:-12px}
-.meet__role{display:flex;flex-direction:column;gap:12px;min-height:9.5em;border-top:1px solid var(--rule);padding-top:24px}
-.meet__role strong{font:500 26px/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;color:var(--orange)}
-.meet__role p{margin:0;color:var(--bone-dim);max-width:44ch}
-.collage{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));aspect-ratio:1/1.02}
+/* Marcus's story in his own words: short paragraphs, with the welcome as a brighter opening line */
+.meet__story p{margin:0 0 1em;text-wrap:pretty}
+.meet__story p:last-child{margin-bottom:0}
+.meet__story .meet__hello{color:var(--bone);font-weight:500;font-size:1.15em;margin-bottom:.6em}
+/* the creed: the hero's light serif italic, set off from the story by a rule */
+.meet__creed{margin:0;border-top:1px solid var(--rule);padding-top:24px;max-width:28ch;font:italic 300 clamp(22px,1.9vw,28px)/1.3 var(--serif);color:var(--bone);text-wrap:balance}
+.collage{position:sticky;top:96px;align-self:start;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));aspect-ratio:1/1.02}
 .collage__main{grid-column:4/11;grid-row:1/11;position:relative;overflow:hidden;background:var(--umber)}
-.collage__main img{width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform 1.2s var(--ease),filter .8s var(--ease)}
-.collage__main img.swap{opacity:0;transform:scale(1.04)}
-.collage__main figcaption{z-index:2;position:absolute;left:0;right:0;bottom:0;padding:48px 20px 16px;background:linear-gradient(transparent,rgba(22,21,15,.85));font:500 clamp(18px,1.6vw,24px)/1.2 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
-.thumb{position:relative;border:0;padding:0;background:var(--umber);cursor:pointer;overflow:hidden;color:var(--bone)}
+.collage__main img{width:100%;height:100%;object-fit:cover}
+.thumb{position:relative;background:var(--umber);overflow:hidden}
+.thumb picture{display:block;height:100%}
 .thumb img{width:100%;height:100%;object-fit:cover}
-.thumb span{z-index:2;position:absolute;left:8px;bottom:8px;padding:4px 8px;border-radius:4px;background:rgba(22,21,15,.78);font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.thumb[aria-pressed="true"]{outline:2px solid var(--orange);outline-offset:4px}
-.thumb[aria-pressed="true"] span{color:var(--bone)}
 .th-1{grid-column:1/4;grid-row:2/6}
 .th-2{grid-column:1/4;grid-row:7/11}
 .th-3{grid-column:11/13;grid-row:3/7}
@@ -287,7 +284,7 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
 @media (max-width:1024px){
   .meet,.ones,.book{grid-template-columns:minmax(0,1fr)}
   .book{row-gap:64px}
-  .meet__copy{position:static}
+  .collage{position:relative;top:auto}
   .lookbook{grid-template-columns:minmax(0,1fr)}
   .lb__right{background:var(--from-night) top/100% var(--fade) no-repeat,var(--to-night) bottom/100% var(--fade) no-repeat,var(--band)}
   .lb__left{padding-bottom:clamp(48px,6vw,96px)}
@@ -317,7 +314,6 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   .hero{height:auto;min-height:0;max-height:none;padding-top:84px;display:flex;flex-wrap:wrap;align-items:center}
   .hero__stage{flex:0 0 100%}
   .hero__cta{display:contents}
-  .hero__what{order:1;flex:0 0 100%;padding:16px var(--pad) 0;font-size:16px}
   .badge{order:2}
   .badge span.label{display:none}
   .hero__book{order:3;margin:16px var(--pad) 32px auto}
@@ -337,7 +333,7 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   .panel__body{gap:12px}
   .panel .pill{align-self:flex-start}
   .panel img,.panel::after{height:300px}
-  /* phones: no large preview; four bigger thumbnails with the role text right under them, so a tap and its description share one screen */
+  /* phones: story and creed, then the four photos as a 2 by 2 grid (no large photo), then the booking button */
   .meet{display:flex;flex-direction:column;gap:24px}
   .meet__copy{display:contents}
   .meet__copy .lead{margin-top:0}
@@ -345,9 +341,7 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   .collage__main{display:none}
   .collage__thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   .thumb{aspect-ratio:4/5;grid-column:auto;grid-row:auto}
-  .thumb[aria-pressed="true"]{outline-offset:3px}
   .th-4{z-index:auto}
-  .meet__role{order:2;min-height:11em;padding-top:20px}
   .meet__copy > .pill{order:3}
   .ones li{grid-template-columns:1fr;gap:12px}
   form.form{grid-template-columns:minmax(0,1fr)}
