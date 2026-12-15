@@ -142,7 +142,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 
 /* meet marcus: story, one-line creed, and a still collage of photos */
 .meet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
-/* Marcus's story runs longer than the photos, so the photos stay in view beside it while it scrolls */
+/* story and photos scroll together with the page; nothing is pinned */
 .meet__copy{display:flex;flex-direction:column;gap:32px}
 .meet__copy .lead{margin-top:-12px}
 /* Marcus's story in his own words: short paragraphs, with the welcome as a brighter opening line */
@@ -156,7 +156,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .meet__book svg{width:18px;height:18px;flex:none;color:var(--orange);transition:transform .3s var(--ease)}
 .meet__book:hover,.meet__book:focus-visible{color:var(--orange-hi)}
 .meet__book:hover svg,.meet__book:focus-visible svg{transform:translateX(4px)}
-.collage{position:sticky;top:96px;align-self:start;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));aspect-ratio:1/1.02}
+.collage{position:relative;align-self:start;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));aspect-ratio:1/1.02}
 .collage__main{grid-column:4/11;grid-row:1/11;position:relative;overflow:hidden;background:var(--umber)}
 .collage__main img{width:100%;height:100%;object-fit:cover}
 .thumb{position:relative;background:var(--umber);overflow:hidden}
@@ -289,7 +289,6 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
 @media (max-width:1024px){
   .meet,.ones,.book{grid-template-columns:minmax(0,1fr)}
   .book{row-gap:64px}
-  .collage{position:relative;top:auto}
   .lookbook{grid-template-columns:minmax(0,1fr)}
   .lb__right{background:var(--from-night) top/100% var(--fade) no-repeat,var(--to-night) bottom/100% var(--fade) no-repeat,var(--band)}
   .lb__left{padding-bottom:clamp(48px,6vw,96px)}
