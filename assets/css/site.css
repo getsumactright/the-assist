@@ -141,7 +141,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .lead{font-size:clamp(17px,1.3vw,20px);color:var(--bone-dim);max-width:46ch;margin:0}
 
 /* meet marcus: story, one-line creed, and a still collage of photos */
-.meet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.meet{display:block}
 /* story and photos scroll together with the page; nothing is pinned */
 .meet__copy{display:flex;flex-direction:column;gap:32px}
 .meet__copy .lead{margin-top:-12px}
@@ -301,7 +301,18 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
 
 
 /* responsive */
+/* wide screens: the photos float right and the bio wraps beside them, then runs on underneath */
+@media (min-width:1025px){
+  .meet__copy{display:flow-root}
+  .meet__copy > .collage{float:right;width:56%;margin:0 0 32px clamp(40px,4.5vw,72px)}
+  .meet__copy > .h2{margin:0 0 32px}
+  /* the story keeps the width it has beside the photos, so nothing widens underneath them */
+  .meet__copy .lead{margin:0 0 32px;max-width:calc(44% - clamp(40px,4.5vw,72px))}
+  .meet__creed{margin-bottom:20px;max-width:none}
+  .meet__book{display:inline-flex}
+}
 @media (max-width:1024px){
+  .meet__copy > .collage{order:1}
   .meet,.ones,.book{grid-template-columns:minmax(0,1fr)}
   .book{row-gap:64px}
   .lookbook{grid-template-columns:minmax(0,1fr)}
