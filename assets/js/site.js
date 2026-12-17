@@ -78,7 +78,12 @@
       if (!connected) { show('error', 'The booking form isn\u2019t connected yet, so nothing was sent. ' + fallback); return; }
       btn.disabled = true; show('sending', 'Sending\u2026');
       try {
-        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        // several "Interested in" picks go to Marcus as one line, e.g. "Color Analysis, The Outlet Pass"
+        const body = new FormData(form);
+        const picks = body.getAll('interested_in');
+        body.delete('interested_in');
+        if (picks.length) body.set('interested_in', picks.join(', '));
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.success === false) throw new Error(data.message || res.status);
         const first = form.elements.namedItem('first_name').value.trim();
@@ -90,13 +95,38 @@
     });
   }
 
-  // "Book this play" picks the package in the form
+  // "Interested in": a button opens the list of checkboxes and shows what is picked
+  const multi = document.querySelector('[data-multi]');
+  const multiBtn = multi && multi.querySelector('.multi__btn');
+  const multiList = multi && multi.querySelector('[data-multi-list]');
+  const multiBoxes = multi ? [...multiList.querySelectorAll('input[type="checkbox"]')] : [];
+  const multiSum = () => {
+    const val = multi.querySelector('[data-multi-value]');
+    const on = multiBoxes.filter((x) => x.checked).map((x) => x.value);
+    val.textContent = on.length ? on.join(', ') : 'Choose any that apply';
+    val.classList.toggle('is-empty', !on.length);
+  };
+  const multiOpen = (open) => { multiList.hidden = !open; multiBtn.setAttribute('aria-expanded', String(open)); };
+  if (multi) {
+    multiBtn.hidden = false;
+    multiOpen(false);
+    multiSum();
+    multiBtn.addEventListener('click', () => multiOpen(multiList.hidden));
+    multiList.addEventListener('change', multiSum);
+    multi.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !multiList.hidden) { multiOpen(false); multiBtn.focus(); } });
+    multi.addEventListener('focusout', (e) => { if (e.relatedTarget && !multi.contains(e.relatedTarget)) multiOpen(false); });
+    document.addEventListener('click', (e) => { if (!multi.contains(e.target)) multiOpen(false); });
+    if (form) form.addEventListener('reset', () => setTimeout(multiSum));
+  }
+
+  // "Book this play" ticks that package in the form
   document.querySelectorAll('[data-play]').forEach((a) => a.addEventListener('click', () => {
-    const sel = document.getElementById('f-play');
-    if (!sel) return;
-    sel.value = a.dataset.play;
+    const box = multiBoxes.find((x) => x.value === a.dataset.play);
+    if (!box) return;
+    box.checked = true;
+    multiSum();
     // once the page has scrolled to the form, focus the choice so it is seen (and announced) as picked
-    setTimeout(() => sel.focus({ preventScroll: true }), reduced ? 0 : 650);
+    setTimeout(() => multiBtn.focus({ preventScroll: true }), reduced ? 0 : 650);
   }));
 
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
