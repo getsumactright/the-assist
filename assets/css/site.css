@@ -245,7 +245,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:start}
 .book__aside{position:relative;display:flex;flex-direction:column;gap:24px;container-type:inline-size}
 /* the heading scales with its column so "CONSULTATION" never runs into the form */
-#book-title{font-size:min(14cqi,96px)}
+/* sized to its column so the long heading stays on two lines: "Book your FREE" / "15-Min Style Huddle" */
+#book-title{font-size:min(8.2cqi,76px);line-height:1}
 .book{align-items:stretch}
 /* what happens next: the sequence is the information, so the steps are numbered */
 .steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:16px;counter-reset:step;max-width:44ch}
