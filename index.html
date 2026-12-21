@@ -22,7 +22,7 @@
 <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-italic-light-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/marcus-sage-cutout.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261220c">
+<link rel="stylesheet" href="assets/css/site.css?v=20261220d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -304,6 +304,8 @@
         <div class="form__foot">
           <button class="pill" type="submit">Send to Marcus<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <p class="status" role="status" aria-live="polite" data-form-status></p>
+          <!-- the old site's animated logo, faded in as a nod to where The Assist started; plays once when it scrolls into view -->
+          <figure class="legacy" aria-hidden="true"><video muted playsinline preload="none" poster="assets/img/assist-legacy-poster.webp" width="600" height="752" data-legacy><source src="assets/video/assist-legacy.webm" type="video/webm"><source src="assets/video/assist-legacy.mp4" type="video/mp4"></video></figure>
         </div>
       </form>
     </div>
@@ -330,6 +332,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261217g" defer></script>
+<script src="assets/js/site.js?v=20261220d" defer></script>
 </body>
 </html>

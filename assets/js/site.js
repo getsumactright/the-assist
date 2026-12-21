@@ -176,6 +176,18 @@
 
   // The badge spins only while the hero is in view
   const hero = document.querySelector('.hero');
+  // The old site's animated logo by the form plays once when it comes into view; with reduced motion it stays on its last frame (the poster).
+  const legacy = document.querySelector('[data-legacy]');
+  if (legacy && !reduced && 'IntersectionObserver' in window) {
+    const lio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      lio.disconnect();
+      legacy.preload = 'auto';
+      legacy.play().catch(() => {});
+    }), { threshold: 0.4 });
+    lio.observe(legacy);
+  }
+
   if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => hero.classList.toggle('is-away', !e.isIntersecting)).observe(hero);
   }
