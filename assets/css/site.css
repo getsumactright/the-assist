@@ -371,7 +371,7 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   .hero__cta{display:contents}
   .badge{order:2}
   .badge span.label{display:none}
-  .hero__book{order:3;margin:16px var(--pad) 32px auto}
+  .hero__book{order:3;margin:16px var(--pad) 32px auto;max-width:calc(100% - 2*var(--pad));font-size:12px;letter-spacing:.05em;white-space:normal;line-height:1.2}
   .hero__stage{position:relative;height:min(118vw,620px)}
   .hero__disc{width:86vw;bottom:4%}
   .t-a{font-size:.4em}
