@@ -265,11 +265,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .book__marcus::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(rgba(22,21,15,0),var(--night))}
 /* the form blends into the page on a soft warm glow: night fades to umber, lit faintly orange from above, then back to night */
 #consultation{overflow-x:clip}
+/* links to the form land just above its heading, not at the top of the glow */
+#booking-form{scroll-margin-top:calc(-1*clamp(40px,5vw,80px))}
 .book__panel{position:relative;isolation:isolate;margin-top:clamp(40px,5vw,72px);padding:clamp(72px,8vw,120px) 0 clamp(24px,3vw,40px)}
 .book__panel::before{content:"";position:absolute;z-index:-1;top:0;bottom:calc(-1*clamp(64px,8vw,128px));left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
   background:radial-gradient(55% 32% at 50% 30%,rgba(217,98,43,.14),rgba(217,98,43,0) 100%),
              linear-gradient(180deg,rgba(31,29,22,0) 0%,var(--umber) 34%,var(--umber) 64%,rgba(31,29,22,0) 100%)}
 .book__formhead{margin:0 0 clamp(40px,5vw,64px)}
+/* the quiet link down to the form: the arrow points down, so it nudges down on hover */
+.book__jump:hover svg,.book__jump:focus-visible svg{transform:translateY(3px)}
 .book__formtitle{margin:0;font:400 clamp(34px,3.8vw,56px)/.95 var(--sans);letter-spacing:-.035em;text-transform:uppercase;color:var(--bone)}
 .book__formsub{max-width:46ch;margin:14px 0 0;font-size:clamp(17px,1.3vw,19px);line-height:1.55;color:var(--bone-dim)}
 /* minmax(0,1fr): a long option in the select must never widen the column past the screen */

@@ -22,7 +22,7 @@
 <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-italic-light-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/marcus-sage-cutout.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261222a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -166,7 +166,7 @@
           <button class="panel__more" type="button" aria-expanded="false" aria-controls="play-1-list" data-more hidden><span data-more-label>See more</span><span class="visually-hidden"> of what is included</span><svg aria-hidden="true" width="16" height="16"><use href="#i-down"/></svg></button>
           </div>
           <p class="panel__price">Starting at <strong>$1,299</strong></p>
-          <a class="pill" href="#consultation" data-play="The Outlet Pass">Book this play<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="pill" href="#booking-form" data-play="The Outlet Pass">Book this play<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="panel tone">
@@ -187,7 +187,7 @@
           <button class="panel__more" type="button" aria-expanded="false" aria-controls="play-2-list" data-more hidden><span data-more-label>See more</span><span class="visually-hidden"> of what is included</span><svg aria-hidden="true" width="16" height="16"><use href="#i-down"/></svg></button>
           </div>
           <p class="panel__price">Starting at <strong>$2,499</strong></p>
-          <a class="pill" href="#consultation" data-play="The Pick & Roll">Book this play<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="pill" href="#booking-form" data-play="The Pick & Roll">Book this play<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="panel tone">
@@ -210,7 +210,7 @@
           <button class="panel__more" type="button" aria-expanded="false" aria-controls="play-3-list" data-more hidden><span data-more-label>See more</span><span class="visually-hidden"> of what is included</span><svg aria-hidden="true" width="16" height="16"><use href="#i-down"/></svg></button>
           </div>
           <p class="panel__price">Starting at <strong>$3,999</strong></p>
-          <a class="pill" href="#consultation" data-play="The Give & Go">Book this play<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="pill" href="#booking-form" data-play="The Give & Go">Book this play<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
     </div>
@@ -270,13 +270,14 @@
           <li><span><strong>Marcus reads it and replies</strong> to you by email or phone call to set up your FREE 15-Min Style Huddle.</span></li>
           <li><span><strong>Let’s work through it together.</strong> Once scheduled, we’ll spend 15 minutes on your question. If you have an outfit photo, bring it along so I can show you exactly what I’d adjust and why.</span></li>
         </ol>
+        <a class="meet__book book__jump" href="#booking-form">Fill out the form<svg aria-hidden="true" width="18" height="18"><use href="#i-down"/></svg></a>
       </div>
         <div class="book__marcus" aria-hidden="true">
           <div class="book__disc"></div>
           <img src="assets/img/marcus-navy-cutout.webp" width="520" height="1225" alt="" loading="lazy" decoding="async">
         </div>
       </div>
-      <div class="book__panel">
+      <div class="book__panel" id="booking-form">
       <div class="book__formhead"><h3 class="book__formtitle">Pass me the ball</h3><p class="book__formsub">Tell me what&rsquo;s on your mind. No question is too small, and I&rsquo;ll take it from there.</p></div>
       <form class="form" action="https://api.web3forms.com/submit" method="POST" data-booking-form novalidate>
         <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
