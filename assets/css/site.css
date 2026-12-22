@@ -186,7 +186,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 /* each play: photo on top, then name, tier, line, what is included, price, button (rows line up across the three) */
 .panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:clamp(240px,22vw,360px) repeat(6,auto);column-gap:2px}
 .panel{position:relative;grid-row:1/-1;display:grid;grid-template-rows:subgrid;overflow:hidden;background:var(--umber)}
-.panel img{position:relative;grid-row:1;width:100%;height:100%;object-fit:cover}
+.panel img{position:relative;grid-row:1;width:100%;height:clamp(240px,22vw,360px);object-fit:cover}
 .panel::after{content:"";position:absolute;inset:0 0 auto;height:clamp(240px,22vw,360px);z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(22,21,15,0) 55%,var(--umber))}
 .panel:hover img{transform:scale(1.03)}
 .panel__body{position:relative;z-index:2;grid-row:2/-1;display:grid;grid-template-rows:subgrid;row-gap:12px;padding:20px clamp(20px,2.2vw,36px) clamp(20px,2.2vw,36px);align-items:start}
