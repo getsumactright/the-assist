@@ -137,12 +137,6 @@
     const name = src.match(/img\/([a-z-]+)-1600\.webp$/)?.[1];
     return name && small[name] ? `${src.replace('-1600.', '-800.')} ${small[name]}w, ${src} ${w}w` : '';
   };
-  const swapImg = (img, src, w, h, alt, pos) => {
-    if (img.getAttribute('src') === src) return;
-    const go = () => { img.srcset = srcsetFor(src, w); img.src = src; img.width = w; img.height = h; img.alt = alt; img.style.objectPosition = pos || ''; img.classList.remove('swap'); };
-    if (reduced) return go();
-    img.classList.add('swap'); setTimeout(go, 380);
-  };
 
 
   // Plays: each list shows three items, and "See more" drops down the rest.
@@ -172,6 +166,10 @@
   if (!matchMedia('(hover:hover)').matches && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
     document.querySelectorAll('.tone').forEach((el) => io.observe(el));
+  } else if ('IntersectionObserver' in window) {
+    // With a mouse, the Meet Marcus thumbnails also bloom while mid-screen, so they never sit sepia beside the colour photo
+    const cio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
+    document.querySelectorAll('.collage .tone').forEach((el) => cio.observe(el));
   }
 
   // The badge spins only while the hero is in view
@@ -202,11 +200,42 @@
     ['assets/img/city-1600.webp', 1200, 1600, 'Marcus in a navy suit downtown', 'Look 06 — Navy downtown', 'A navy suit over a blue knit with a gold pocket square. Business, without the tie.']
   ];
   const lbBtns = [...document.querySelectorAll('[data-look]')];
-  const lbImg = document.querySelector('[data-look-img]');
+  const lbFig = document.querySelector('.lb__feature');
+  const lbSizes = document.querySelector('[data-look-img]')?.getAttribute('sizes') || '';
+  const makeLook = (l) => {
+    const im = new Image();
+    im.decoding = 'async';
+    const ss = srcsetFor(l[0], l[1]);
+    if (ss) { im.srcset = ss; im.sizes = lbSizes; }
+    im.src = l[0]; im.width = l[1]; im.height = l[2]; im.alt = l[3];
+    im.setAttribute('data-look-img', '');
+    return im;
+  };
+  // Load all six looks shortly before the section scrolls in, so a swap never waits on the network
+  if (lbFig && 'IntersectionObserver' in window) {
+    const pio = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; pio.disconnect(); looks.forEach(makeLook); }, { rootMargin: '800px 0px' });
+    pio.observe(lbFig);
+  }
+  // The new photo is decoded first, then fades in over the old one (no blank frame between them)
+  let lbTurn = 0;
+  const showLook = (l) => {
+    const turn = ++lbTurn;
+    const next = makeLook(l);
+    (next.decode ? next.decode() : Promise.resolve()).catch(() => {}).then(() => {
+      if (turn !== lbTurn) return;
+      const keepOnly = () => lbFig.querySelectorAll('img').forEach((im) => { if (im !== next) im.remove(); });
+      if (reduced) { lbFig.append(next); keepOnly(); return; }
+      next.classList.add('is-in');
+      lbFig.append(next);
+      requestAnimationFrame(() => requestAnimationFrame(() => next.classList.remove('is-in')));
+      next.addEventListener('transitionend', keepOnly, { once: true });
+      setTimeout(keepOnly, 500);
+    });
+  };
   lbBtns.forEach((b) => b.addEventListener('click', () => {
     const l = looks[+b.dataset.look];
     lbBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    swapImg(lbImg, l[0], l[1], l[2], l[3]);
+    showLook(l);
     document.querySelector('[data-look-title]').textContent = l[4];
     document.querySelector('[data-look-text]').textContent = l[5];
   }));
