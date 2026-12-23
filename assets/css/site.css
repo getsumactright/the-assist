@@ -227,12 +227,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .lb__strip button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .lb__strip button[aria-pressed="true"]{outline:2px solid var(--orange);outline-offset:3px}
 .lb__right{background:var(--from-night) top/100% var(--fade) no-repeat,var(--to-night) bottom/100% var(--fade) no-repeat,linear-gradient(90deg,var(--night),rgba(22,21,15,.7) 30%,rgba(22,21,15,.2) 70%,rgba(22,21,15,0)) left/var(--fade) 100% no-repeat,var(--band);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:clamp(48px,6vw,96px) var(--pad);text-align:center}
-.lb__feature{position:relative;width:min(78%,440px);aspect-ratio:4/5;overflow:hidden;background:var(--umber)}
+.lb__feature{position:relative;width:min(78%,400px);aspect-ratio:2/3;overflow:hidden;background:var(--umber)}
 /* looks cross-fade: the next photo, already decoded, fades in on top of the last one */
-.lb__feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:opacity .28s var(--ease)}
+.lb__feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .28s var(--ease)}
 .lb__feature img.is-in{opacity:0}
 .lb__right h3{margin:0;font:400 clamp(26px,2.4vw,38px)/1 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
 .lb__right p{margin:0;max-width:40ch;color:var(--bone)}
+.lb__by{display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb__right .lb__by .label{color:var(--orange)}
+.lb__quote{max-width:38ch;font-size:clamp(17px,1.3vw,20px);text-wrap:pretty;min-height:6.6em}
 
 /* add-ons */
 .ones{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start}

@@ -132,10 +132,11 @@
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   // Pixel widths of the 800px-long-edge copies, so swapped photos keep a phone-sized source
-  const small = { 'cream-bw': 800, 'yellow-wall': 576, 'sky-wall': 600, 'black-suit': 800, 'sage': 569, 'blue-check': 800, 'times-square': 600, 'city': 600 };
+  const small = { 'hl-jamari-ba1': 600, 'hl-jamari-ba2': 600, 'hl-sarah-1': 600, 'hl-sarah-2': 600, 'hl-shawn': 600, 'hl-michael': 600, 'hl-cristina': 600, 'cream-bw': 800, 'black-suit': 800, 'city': 600 };
   const srcsetFor = (src, w) => {
-    const name = src.match(/img\/([a-z-]+)-1600\.webp$/)?.[1];
-    return name && small[name] ? `${src.replace('-1600.', '-800.')} ${small[name]}w, ${src} ${w}w` : '';
+    const m = src.match(/img\/([a-z0-9-]+)-(1600|1200)\.webp$/);
+    if (!m || !small[m[1]]) return '';
+    return `${src.replace(`-${m[2]}.`, m[2] === '1600' ? '-800.' : '-600.')} ${small[m[1]]}w, ${src} ${w}w`;
   };
 
 
@@ -192,12 +193,13 @@
 
   // Lookbook: the strip brings a look forward
   const looks = [
-    ['assets/img/sage-1600.webp', 1016, 1429, 'Marcus in a sage double-breasted check suit', 'Look 01 — Sage double-breasted', 'Sage windowpane check, white turtleneck and a gold silk pocket square: tailoring without a tie, still completely finished.'],
-    ['assets/img/yellow-wall-1600.webp', 1002, 1394, 'Marcus in a yellow turtleneck and check trousers', 'Look 02 — Yellow turtleneck', 'A bright knit, light check trousers and statement sneakers. Colour worn with confidence, off duty.'],
-    ['assets/img/blue-check-1600.webp', 1600, 1325, 'Marcus in a blue windowpane suit with an orange tie', 'Look 03 — Blue windowpane', 'A blue check suit, an orange patterned tie and a white pocket square. Pattern and colour, balanced.'],
-    ['assets/img/times-square-1600.webp', 1200, 1600, 'Marcus in a yellow tee and khaki chinos at night', 'Look 04 — After dark', 'A yellow tee and khaki chinos under the lights. Simple pieces, sharp fit.'],
-    ['assets/img/sky-wall-1600.webp', 1200, 1600, 'Marcus in an all-black outfit', 'Look 05 — All black', 'Fitted tee, trousers, belt and shoes in one colour: the easiest way to look tall and deliberate.'],
-    ['assets/img/city-1600.webp', 1200, 1600, 'Marcus in a navy suit downtown', 'Look 06 — Navy downtown', 'A navy suit over a blue knit with a gold pocket square. Business, without the tie.']
+    ["assets/img/hl-jamari-ba1-1200.webp", 1122, 1402, "Jamari before and after: a red patterned shirt and khakis in a mirror selfie, then a mint windowpane suit, white shirt and brown wingtips", "Jamari R.", "“The compliments came all night, but I’d already felt it the moment I put it on.”", "The Pick & Roll"],
+    ["assets/img/hl-jamari-ba2-1200.webp", 1122, 1402, "Jamari before and after: a patterned short-sleeve shirt in a mirror selfie, then a rust overshirt over a graphic tee with olive trousers and two-tone sneakers", "Jamari R.", "“Marcus doesn’t dress you. He teaches you how to dress yourself, so one round of coaching keeps paying off for years.”", "The Pick & Roll"],
+    ["assets/img/hl-sarah-1-1200.webp", 1000, 1500, "Sarah in a belted blue, red and white print shirt dress with clear heels", "Sarah E.", "“Now that I know I’m a True Spring, I know which colors look best on my skin tone. I try to choose the colors that compliment me even when it comes to my makeup.”", "Personal Color Analysis"],
+    ["assets/img/hl-sarah-2-1200.webp", 1000, 1500, "Sarah in a turquoise floral halter maxi dress beside a wooden door", "Sarah E.", "“I try to buy clothes that match my color palette more often because I know the colors bring out my natural beauty and that makes me feel more confident when I face the day.”", "Personal Color Analysis"],
+    ["assets/img/hl-shawn-1200.webp", 1000, 1500, "Shawn in a barber cape while Marcus checks the line of his beard", "Shawn P.", "“Seeing all the different ways to make an outfit better has helped me dress with more confidence and see ways to make what I already own work even better.”", "The Pick & Roll"],
+    ["assets/img/hl-michael-1200.webp", 1000, 1500, "Michael in a green and navy tartan blazer, green dotted tie, navy trousers and brown shoes", "Michael L.", "“Marcus doesn’t just put together an outfit; he helps you present the best version of yourself.”", "The Outlet Pass"],
+    ["assets/img/hl-cristina-1200.webp", 1000, 1500, "Cristina in an orange tie-neck blouse", "Cristina B.", "“Once I discovered my colors, getting dressed became so much easier, especially when shopping for clothes. It helped me coordinate the clothes I already owned more harmoniously.”", "Personal Color Analysis"]
   ];
   const lbBtns = [...document.querySelectorAll('[data-look]')];
   const lbFig = document.querySelector('.lb__feature');
@@ -211,7 +213,7 @@
     im.setAttribute('data-look-img', '');
     return im;
   };
-  // Load all six looks shortly before the section scrolls in, so a swap never waits on the network
+  // Load every highlight shortly before the section scrolls in, so a swap never waits on the network
   if (lbFig && 'IntersectionObserver' in window) {
     const pio = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; pio.disconnect(); looks.forEach(makeLook); }, { rootMargin: '800px 0px' });
     pio.observe(lbFig);
@@ -238,5 +240,6 @@
     showLook(l);
     document.querySelector('[data-look-title]').textContent = l[4];
     document.querySelector('[data-look-text]').textContent = l[5];
+    document.querySelector('[data-look-play]').textContent = l[6];
   }));
 })();
