@@ -191,7 +191,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .panel:hover img{transform:scale(1.03)}
 /* the duotone wash stays on the photo: on the whole card it turned the umber body brown */
 .panel.tone::before{inset:0 0 auto;height:clamp(240px,22vw,360px)}
-.panel__body{position:relative;z-index:2;grid-row:2/-1;display:grid;grid-template-rows:subgrid;row-gap:12px;padding:20px clamp(20px,2.2vw,36px) clamp(20px,2.2vw,36px);align-items:start}
+/* the body's own umber ground hides the few pixels the hover zoom pushes below the photo */
+.panel__body{position:relative;z-index:2;background:var(--umber);grid-row:2/-1;display:grid;grid-template-rows:subgrid;row-gap:12px;padding:20px clamp(20px,2.2vw,36px) clamp(20px,2.2vw,36px);align-items:start}
 .panel h3{margin:0;font:500 clamp(22px,2vw,32px)/1 var(--sans);letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
 .panel .tier{color:var(--bone-dim);margin-top:-4px}
 .panel p{margin:0;color:var(--bone);max-width:44ch}
