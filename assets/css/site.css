@@ -67,8 +67,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .menu nav{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 var(--pad)}
 .menu nav a{font:400 clamp(40px,6vw,88px)/1.02 var(--sans);letter-spacing:-.035em;text-transform:uppercase;text-decoration:none;width:max-content;max-width:100%;transition:color .25s,padding .35s var(--ease)}
 .menu nav a:hover,.menu nav a:focus-visible{color:var(--orange);padding-left:16px}
-.menu nav .menu__book{color:var(--orange)}
-.menu nav .menu__book:hover,.menu nav .menu__book:focus-visible{color:var(--orange-hi)}
+/* every other link is orange (1st, 3rd, 5th: the last is the booking link); orange links brighten on hover */
+.menu nav a:nth-child(odd){color:var(--orange)}
+.menu nav a:nth-child(odd):hover,.menu nav a:nth-child(odd):focus-visible{color:var(--orange-hi)}
 .menu aside{position:relative;overflow:hidden}
 .menu aside img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .menu__close{position:absolute;top:18px;right:var(--pad);z-index:2}
