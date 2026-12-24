@@ -266,9 +266,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .steps li::before{content:counter(step);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--orange);color:var(--night);font:600 13px/1 var(--sans);transform:translateY(6px)}
 /* the page ends where it began: Marcus on the orange disc, beside the form */
 .book__marcus{position:relative;flex:1 1 auto;min-height:440px;overflow:hidden}
-/* same proportion as the hero: the disc is about four fifths of Marcus's height */
-.book__disc{position:absolute;left:50%;bottom:4%;height:78%;width:auto;max-width:92%;aspect-ratio:1;border-radius:50%;background:var(--orange);transform:translateX(-50%)}
-.book__marcus img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 24px 32px rgba(0,0,0,.45))}
+/* the basketball is the orange round here, so no disc sits behind this photo */
+.book__marcus img{position:absolute;left:0;bottom:0;width:100%;height:100%;max-width:none;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 24px 32px rgba(0,0,0,.45))}
 .book__marcus::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(rgba(22,21,15,0),var(--night))}
 /* the form blends into the page on a soft warm glow: night fades to umber, lit faintly orange from above, then back to night */
 #consultation{overflow-x:clip}
