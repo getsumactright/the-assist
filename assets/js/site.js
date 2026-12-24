@@ -132,7 +132,7 @@
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   // Pixel widths of the 800px-long-edge copies, so swapped photos keep a phone-sized source
-  const small = { 'hl-jamari-ba1': 600, 'hl-jamari-ba2': 600, 'hl-sarah-1': 600, 'hl-sarah-2': 600, 'hl-shawn': 600, 'hl-michael': 600, 'hl-cristina': 600, 'cream-bw': 800, 'black-suit': 800, 'city': 600 };
+  const small = { 'hl-jamari-ba1': 600, 'hl-jamari-ba2': 600, 'hl-sarah-1': 600, 'hl-sarah-2': 600, 'hl-shawn': 600, 'hl-michael': 600, 'hl-cristina': 600, 'hl-richard': 600, 'hl-zach': 600, 'cream-bw': 800, 'black-suit': 800, 'city': 600 };
   const srcsetFor = (src, w) => {
     const m = src.match(/img\/([a-z0-9-]+)-(1600|1200)\.webp$/);
     if (!m || !small[m[1]]) return '';
@@ -199,7 +199,9 @@
     ["assets/img/hl-sarah-2-1200.webp", 1000, 1500, "Sarah in a turquoise floral halter maxi dress beside a wooden door", "Sarah E.", "“I try to buy clothes that match my color palette more often because I know the colors bring out my natural beauty and that makes me feel more confident when I face the day.”", "Personal Color Analysis"],
     ["assets/img/hl-shawn-1200.webp", 1000, 1500, "Shawn in a barber cape while Marcus checks the line of his beard", "Shawn P.", "“Seeing all the different ways to make an outfit better has helped me dress with more confidence and see ways to make what I already own work even better.”", "The Pick & Roll"],
     ["assets/img/hl-michael-1200.webp", 1000, 1500, "Michael in a green and navy tartan blazer, green dotted tie, navy trousers and brown shoes", "Michael L.", "“Marcus doesn’t just put together an outfit; he helps you present the best version of yourself.”", "The Give & Go"],
-    ["assets/img/hl-cristina-1200.webp", 1000, 1500, "Cristina in an orange tie-neck blouse", "Cristina B.", "“Once I discovered my colors, getting dressed became so much easier, especially when shopping for clothes. It helped me coordinate the clothes I already owned more harmoniously.”", "Personal Color Analysis"]
+    ["assets/img/hl-cristina-1200.webp", 1000, 1500, "Cristina in an orange tie-neck blouse", "Cristina B.", "“Once I discovered my colors, getting dressed became so much easier, especially when shopping for clothes. It helped me coordinate the clothes I already owned more harmoniously.”", "Personal Color Analysis"],
+    ["assets/img/hl-richard-1200.webp", 1000, 1500, "Richard in a heather gray long-sleeve polo, tan belt, stone chinos and white sneakers in a train station", "Richard W.", "“Knowing what colors compliment me best definitely makes shopping easier because I automatically know which to gravitate towards now and avoid wasting money on [ones] that wouldn’t do me any favors.”", "Personal Color Analysis"],
+    ["assets/img/hl-zach-1200.webp", 1000, 1500, "Zach in a light gray suit and dark tie by a lake at sunset, mountains behind him", "Zach E.", "“Marcus’s passion, knowledge, and enthusiasm made what could have been an intimidating experience genuinely enjoyable.”", "The Outlet Pass"]
   ];
   const lbBtns = [...document.querySelectorAll('[data-look]')];
   const lbFig = document.querySelector('.lb__feature');

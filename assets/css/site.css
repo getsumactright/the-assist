@@ -430,7 +430,8 @@ footer{background:var(--from-night) top/100% var(--fade) no-repeat,var(--band);p
   form.form{grid-template-columns:minmax(0,1fr)}
   .foot{grid-template-columns:1fr 1fr}
   .foot > div:first-child{grid-column:1/-1}
-  .lb__strip{gap:8px}
+  .lb__strip{gap:8px;flex-wrap:wrap;justify-content:center}
+  .lb__strip li{flex:0 0 calc((100% - 32px) / 5)}
   .lb__strip li{margin:0}
   .lb__strip li:nth-child(odd){transform:none}
 }
