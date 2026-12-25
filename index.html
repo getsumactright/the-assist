@@ -22,7 +22,7 @@
 <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-italic-light-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/marcus-sage-cutout.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261224d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261225a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -280,10 +280,7 @@
       </div>
       <div class="book__panel" id="booking-form">
       <div class="book__formhead"><h3 class="book__formtitle">Pass me the ball</h3><p class="book__formsub">Tell me what&rsquo;s on your mind. No question is too small, and I&rsquo;ll take it from there.</p></div>
-      <form class="form" action="https://api.web3forms.com/submit" method="POST" data-booking-form novalidate>
-        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-        <input type="hidden" name="subject" value="New consultation request from the website">
-        <input type="hidden" name="from_name" value="The Assist website">
+      <form class="form" action="https://form.themarcuservin.com/" method="POST" data-booking-form data-sitekey="0x4AAAAAAHBmS9eKeGoquXqZ" novalidate>
         <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" type="checkbox" name="botcheck" tabindex="-1"></div>
         <div class="field"><label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" required data-err="Add your first name."><p class="field__err" id="f-first-err" hidden></p></div>
         <div class="field"><label for="f-last">Last name</label><input id="f-last" name="last_name" autocomplete="family-name" required data-err="Add your last name."><p class="field__err" id="f-last-err" hidden></p></div>
@@ -306,6 +303,8 @@
           </fieldset>
         </div>
         <div class="field field--full"><label for="f-msg">Message <span class="opt">(optional)</span></label><textarea id="f-msg" name="message" placeholder="What would you like to work on?"></textarea></div>
+        <!-- Cloudflare Turnstile spam check: stays invisible unless a visitor looks like a bot -->
+        <div class="form__check" data-turnstile></div>
         <p class="form__note">Your details go only to Marcus. See the <a href="privacy.html">privacy policy</a>.</p>
         <div class="form__foot">
           <button class="pill" type="submit">Send to Marcus<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -339,6 +338,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261224b" defer></script>
+<script src="assets/js/site.js?v=20261225a" defer></script>
 </body>
 </html>

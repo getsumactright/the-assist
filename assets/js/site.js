@@ -39,13 +39,29 @@
     }
   });
 
-  // ---- Booking form: sends to Marcus's inbox through Web3Forms ----
+  // ---- Booking form: sends to Marcus's inbox through the Cloudflare form Worker (form.themarcuservin.com) ----
   const form = document.querySelector('[data-booking-form]');
   if (form) {
     const out = form.querySelector('[data-form-status]');
     const btn = form.querySelector('button[type="submit"]');
-    const key = form.elements.namedItem('access_key').value;
-    const connected = key && !key.startsWith('YOUR_');
+    const sitekey = form.dataset.sitekey || '';
+    const connected = sitekey && !sitekey.startsWith('TURNSTILE_');
+    // Turnstile loads only once the form is connected, and only when the visitor nears the form
+    const check = form.querySelector('[data-turnstile]');
+    let widget = null;
+    const loadCheck = () => {
+      if (!connected || !check || window.__tsLoading) return;
+      window.__tsLoading = true;
+      window.__tsReady = () => { widget = window.turnstile.render(check, { sitekey, theme: 'dark', appearance: 'interaction-only' }); };
+      const sc = document.createElement('script');
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsReady';
+      sc.async = true; document.head.appendChild(sc);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { loadCheck(); io.disconnect(); } }, { rootMargin: '600px' });
+      io.observe(form);
+    } else loadCheck();
+    form.addEventListener('focusin', loadCheck, { once: true });
     const fallback = 'You can also reach Marcus on <a href="https://www.instagram.com/themarcuservin" rel="noopener" target="_blank">Instagram</a> or <a href="https://www.linkedin.com/in/marcuservin/" rel="noopener" target="_blank">LinkedIn</a>.';
     const show = (state, html, kind = '') => { out.dataset.state = state; out.dataset.kind = kind; out.innerHTML = html; };
     // Each required field carries its own message, shown in words right under it and linked for screen readers
@@ -83,6 +99,7 @@
         const picks = body.getAll('interested_in');
         body.delete('interested_in');
         if (picks.length) body.set('interested_in', picks.join(', '));
+        if (!body.get('cf-turnstile-response')) throw new Error('check');
         const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.success === false) throw new Error(data.message || res.status);
@@ -91,7 +108,10 @@
         show('ok', `Thanks${first ? ', ' + first.replace(/[<>&]/g, '') : ''}. Your request is on its way to Marcus, and he'll be in touch soon.`);
       } catch {
         show('error', 'Something went wrong and your message wasn\u2019t sent. Please try again in a moment. ' + fallback);
-      } finally { btn.disabled = false; }
+      } finally {
+        btn.disabled = false;
+        if (widget !== null && window.turnstile) window.turnstile.reset(widget);
+      }
     });
   }
 
